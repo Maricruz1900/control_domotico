@@ -1,0 +1,249 @@
+/* ----------- GLOBAL ----------- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Roboto", sans-serif;
+  background: #f4f6fb;
+  color: #333;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* --- Dashboard Container --- */
+.dashboard-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.update-time {
+  color: #666;
+  font-size: 14px;
+}
+
+/* --- Summary Section --- */
+.summary-section {
+  margin-bottom: 30px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.summary-card {
+  padding: 20px;
+  border-radius: 15px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.summary-card span {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.summary-card.yellow { background: #ffc940; }
+.summary-card.blue   { background: #5ab1ff; }
+.summary-card.green  { background: #57d89b; }
+.summary-card.purple { background: #a275ff; }
+
+/* --- Sections --- */
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Contenedor dos columnas */
+.two-column-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 50px;
+  
+}
+
+@media (max-width: 900px) {
+  .two-column-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.two-column-row > section {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.two-column-row > section .device-grid {
+  flex-grow: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 30px;
+  align-content: start;
+}
+
+/* Device Grid Global */
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+/* Cards de Dispositivos */
+.device-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  align-items: center;
+}
+
+.device-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Imagen */
+.device-image-container {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+
+.device-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Forzar altura fija y uniforme solo para las tarjetas dentro de Ventanas/Puertas */
+.two-column-row .device-card {
+  height: 540px; /* altura total de la tarjeta */
+}
+
+.two-column-row .device-card .device-image {
+  height: 435px; /* altura fija para imagen dentro de la tarjeta */
+}
+
+/* Etiquetas */
+.device-caption {
+  width: 100%;
+  padding: 10px 14px 0 14px;
+  text-align: center;
+  font-size: 14px;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.device-subtitle {
+  width: 100%;
+  padding: 2px 14px 12px 14px;
+  text-align: center;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Botones */
+.device-button,
+.device-toggle {
+  width: calc(100% - 28px);
+  padding: 12px 18px;
+  font-size: 16px;
+  border-radius: 10px;
+  margin: 10px 14px 18px;
+  border: none;
+  cursor: pointer;
+  background: #eef2ff;
+  color: #0f172a;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.device-toggle:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+}
+
+.device-toggle.active {
+  background: linear-gradient(90deg,#57d89b,#42c28a);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(66,194,138,0.18);
+}
+
+.device-button.active {
+  background: linear-gradient(90deg,#57d89b,#42c28a);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(66,194,138,0.18);
+  transform: translateY(-1px);
+}
+
+/* --- Persiana --- */
+.blind-section {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+.blind-control {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+
+.blind-control button {
+  padding: 10px 16px;
+  border: none;
+  background: #5ab1ff;
+  color: white;
+  font-size: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.blind-control button:hover {
+  background: #3394e6;
+}
+
+.blind-control input[type="range"] {
+  flex-grow: 1;
+}
+
+/* --- Footer --- */
+.footer {
+  text-align: center;
+  padding: 15px;
+  color: #262323;
+  margin-top: 40px;
+  font-size: 14px;
+}
+

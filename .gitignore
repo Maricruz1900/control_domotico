@@ -1,0 +1,35 @@
+# Node
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Env files
+.env
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
+*.suo
+*.user
+*.userprefs
+
+# Optional: local runtime files
+*.pem
+*.key
+
+# Optional: lockfiles if you don't want them (recommended to keep them)
+# package-lock.json
+# yarn.lock
